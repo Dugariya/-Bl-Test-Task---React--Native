@@ -1,19 +1,26 @@
+import { useRouter } from "expo-router";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 import {
-    addToCart,
-    decrementQty,
-    incrementQty
+  addToCart,
+  decrementQty,
+  incrementQty
 } from "../redux/cartSlice";
 
 export default function ProductCard({ item }) {
   const dispatch = useDispatch();
+    const router = useRouter();
+
   const cartItem = useSelector((state) =>
     state.cart.items.find((i) => i.id === item.id)
   );
 
   return (
-    <View style={styles.card}>
+     <TouchableOpacity
+      activeOpacity={0.8}
+      style={styles.card}
+      onPress={() => router.push(`/(app)/product/${item.id}`)}
+    >
       <Image
         source={{ uri: item.thumbnail }}
         style={styles.image}
@@ -59,7 +66,7 @@ export default function ProductCard({ item }) {
           </TouchableOpacity>
         </View>
       )}
-    </View>
+    </TouchableOpacity>
   );
 }
 const styles = StyleSheet.create({
